@@ -95,10 +95,11 @@ Le prescrizioni FAF si distinguono in norme e raccomandazioni. Le raccomandazion
     - [7.3. Relazioni con Codice Locale Esterno ai Fractal Trees](#73-relazioni-con-codice-locale-esterno-ai-fractal-trees)
     - [7.4. Disciplina dei Path Aliases](#74-disciplina-dei-path-aliases)
   - [8. Criteri di Progettazione ed Evoluzione](#8-criteri-di-progettazione-ed-evoluzione)
-    - [8.1. Collocazione per Prossimità e Rilevanza di Dominio](#81-collocazione-per-prossimità-e-rilevanza-di-dominio)
-    - [8.2. Controllo della Profondità e Dualità tra Incapsulamento e Horizontal Hierarchy](#82-controllo-della-profondità-e-dualità-tra-incapsulamento-e-horizontal-hierarchy)
-    - [8.3. Evoluzione Iterativa e Ricorsiva dell'Architettura](#83-evoluzione-iterativa-e-ricorsiva-dellarchitettura)
-    - [8.4. Isolamento delle Dipendenze Locali Esterne](#84-isolamento-delle-dipendenze-locali-esterne)
+    - [8.1. Pensare in FAF](#81-pensare-in-faf)
+    - [8.2. Collocazione per Prossimità e Rilevanza di Dominio](#82-collocazione-per-prossimità-e-rilevanza-di-dominio)
+    - [8.3. Controllo della Profondità e Dualità tra Incapsulamento e Horizontal Hierarchy](#83-controllo-della-profondità-e-dualità-tra-incapsulamento-e-horizontal-hierarchy)
+    - [8.4. Evoluzione Iterativa e Ricorsiva dell'Architettura](#84-evoluzione-iterativa-e-ricorsiva-dellarchitettura)
+    - [8.5. Isolamento delle Dipendenze Locali Esterne](#85-isolamento-delle-dipendenze-locali-esterne)
 
 ## 2. Obiettivi
 
@@ -266,7 +267,7 @@ Il modello seguente ha valore puramente esemplificativo:
   - `image`: Asset grafici e iconografici.
 - **Rank 1: Definizioni Dichiarative**
   - `markup`: Documenti dichiarativi di markup o testo.
-  - `model`: Definizioni dichiarative di strutture o schemi dati.
+  - `model`: Definizioni dichiarative e prive di logica di strutture dati o tabelle.
   - `module`: Fogli di stile CSS Modules con scope locale.
   - `style`: Fogli di stile CSS.
 - **Rank 2: Varianti di Stile e Schemi di Validazione**
@@ -284,17 +285,15 @@ Il modello seguente ha valore puramente esemplificativo:
   - `mock`: Dati sintetici, fixture e stub.
 - **Rank 7: Elaborazione Funzionale Pura**
   - `util`: Funzioni di utilità ed elaborazione pura.
-- **Rank 8: Funzioni Creazionali**
-  - `factory`: Funzioni creazionali di istanze o chiusure con stato incapsulato.
-- **Rank 9: Istanze Preconfigurate**
+- **Rank 8: Istanze Preconfigurate**
   - `instance`: Istanze o client preconfigurati.
-- **Rank 10: Connettori a Dati e Servizi Esterni**
+- **Rank 9: Connettori a Dati e Servizi Esterni**
   - `api`: Client e integrazioni con servizi esterni.
-  - `repository`: Moduli di persistenza o accesso ai dati.
-- **Rank 11: Logiche di Coordinamento Locale**
+  - `repository`: Moduli coesi di persistenza o accesso ai dati.
+- **Rank 10: Logiche di Coordinamento Locale**
   - `handler`: Gestori di eventi o esecutori di comandi e richieste.
   - `hook`: Hook e funzioni con gestione del ciclo di vita.
-- **Rank 12: Logiche di Coordinamento Applicativo**
+- **Rank 11: Logiche di Coordinamento Applicativo**
   - `component`: Componenti di interfaccia utente.
   - `context`: Contesti per la condivisione dello stato.
   - `job`: Processori di task schedulati o code asincrone.
@@ -303,9 +302,8 @@ Il modello seguente ha valore puramente esemplificativo:
   - `page`: Pagine o viste di navigazione.
   - `route`: Unità di rotta ed endpoint applicativi.
   - `router`: Aggregatori e distributori di rotte.
-  - `service`: Moduli di logica di business e orchestrazione.
   - `store`: Gestori di stato globale o condiviso.
-- **Rank 13: Rank Sommitale**
+- **Rank 12: Rank Sommitale**
   - `index.ts` (Access Node): Interfaccia pubblica esclusiva del Fragment.
   - `spec` (Sub-Graph Node): Entry point dell'Execution Sub-Graph di Test.
   - `story` (Sub-Graph Node): Entry point dell'Execution Sub-Graph di Storybook.
@@ -316,15 +314,15 @@ Il modello seguente ha valore puramente esemplificativo:
 
 ```text
 example/                                       <-- Fragment con Role 'component'
-  ├── example.component.tsx                    <-- Master Node (Rank 12)
+  ├── example.component.tsx                    <-- Master Node (Rank 11)
   ├── example.constant.ts                      <-- Fragment Node (Rank 0)
-  ├── example.hook.ts                          <-- Fragment Node (Rank 11)
+  ├── example.hook.ts                          <-- Fragment Node (Rank 10)
   ├── example.module.css                       <-- Fragment Node (Rank 1)
-  ├── example.spec.tsx                         <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 13)
-  ├── example.story.tsx                        <-- Sub-Graph Node dell'Execution Sub-Graph di Storybook (Rank 13)
+  ├── example.spec.tsx                         <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 12)
+  ├── example.story.tsx                        <-- Sub-Graph Node dell'Execution Sub-Graph di Storybook (Rank 12)
   ├── example.type.ts                          <-- Fragment Node (Rank 4)
   ├── example.util.ts                          <-- Fragment Node (Rank 7)
-  ├── index.ts                                 <-- Access Node (Rank 13)
+  ├── index.ts                                 <-- Access Node (Rank 12)
   └── README.md                                <-- Foreign Node
 ```
 
@@ -345,25 +343,25 @@ export type * from './example.type';
 
 ```text
 use-example/                                   <-- Fragment con Role 'hook'
-  ├── index.ts                                 <-- Access Node (Rank 13)
+  ├── index.ts                                 <-- Access Node (Rank 12)
   ├── README.md                                <-- Foreign Node
   ├── use-example.constant.ts                  <-- Fragment Node (Rank 0)
-  ├── use-example.hook.ts                      <-- Master Node (Rank 11)
-  ├── use-example.spec.ts                      <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 13)
+  ├── use-example.hook.ts                      <-- Master Node (Rank 10)
+  ├── use-example.spec.ts                      <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 12)
   └── use-example.type.ts                      <-- Fragment Node (Rank 4)
 ```
 
-> **Nota**: Il Master Node `use-example.hook.ts` ha il Role del Fragment, `hook`. `use-example.hook.ts` (Rank 11) può importare `use-example.type.ts` (Rank 4) e `use-example.constant.ts` (Rank 0), mentre non può dipendere dall'Access Node né dal Sub-Graph Node di test.
+> **Nota**: Il Master Node `use-example.hook.ts` ha il Role del Fragment, `hook`. `use-example.hook.ts` (Rank 10) può importare `use-example.type.ts` (Rank 4) e `use-example.constant.ts` (Rank 0), mentre non può dipendere dall'Access Node né dal Sub-Graph Node di test.
 
 ##### Esempio 6.1.4.4. Fragment con Role 'util'
 
 ```text
 do-something/                                  <-- Fragment con Role 'util'
   ├── do-something.constant.ts                 <-- Fragment Node (Rank 0)
-  ├── do-something.spec.ts                     <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 13)
+  ├── do-something.spec.ts                     <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 12)
   ├── do-something.type.ts                     <-- Fragment Node (Rank 4)
   ├── do-something.util.ts                     <-- Master Node (Rank 7)
-  ├── index.ts                                 <-- Access Node (Rank 13)
+  ├── index.ts                                 <-- Access Node (Rank 12)
   └── README.md                                <-- Foreign Node
 ```
 
@@ -526,17 +524,17 @@ Un Fragment può essere collocato esclusivamente come figlio diretto di una Cate
 _components/                                   <-- Category (Role 'component')
   ├── _atoms/                                  <-- Sub-Category (Rank 0)
   │   ├── icon/                                <-- Fragment con Role 'component'
-  │   │   ├── icon.component.tsx               <-- Master Node (Rank 12)
-  │   │   ├── icon.spec.tsx                    <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 13)
+  │   │   ├── icon.component.tsx               <-- Master Node (Rank 11)
+  │   │   ├── icon.spec.tsx                    <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 12)
   │   │   ├── icon.type.ts                     <-- Fragment Node (Rank 4)
-  │   │   ├── index.ts                         <-- Access Node (Rank 13)
+  │   │   ├── index.ts                         <-- Access Node (Rank 12)
   │   │   └── README.md                        <-- Foreign Node
   │   └── ...
   └── _molecules/                              <-- Sub-Category (Rank 1)
       ├── input/                               <-- Fragment con Role 'component'
-      │   ├── index.ts                         <-- Access Node (Rank 13)
-      │   ├── input.component.tsx              <-- Master Node (Rank 12)
-      │   ├── input.spec.tsx                   <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 13)
+      │   ├── index.ts                         <-- Access Node (Rank 12)
+      │   ├── input.component.tsx              <-- Master Node (Rank 11)
+      │   ├── input.spec.tsx                   <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 12)
       │   ├── input.type.ts                    <-- Fragment Node (Rank 4)
       │   └── README.md                        <-- Foreign Node
       └── ...
@@ -573,15 +571,15 @@ _styles/                                       <-- Category (Role 'style')
 
 ```text
 example/                                       <-- Fragment con Role 'component'
-  ├── example.component.tsx                    <-- Master Node (Rank 12)
-  ├── example.spec.tsx                         <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 13)
+  ├── example.component.tsx                    <-- Master Node (Rank 11)
+  ├── example.spec.tsx                         <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 12)
   ├── example.type.ts                          <-- Fragment Node (Rank 4)
-  ├── index.ts                                 <-- Access Node (Rank 13)
+  ├── index.ts                                 <-- Access Node (Rank 12)
   ├── README.md                                <-- Foreign Node
   └── _components/                             <-- Private Category (Role 'component')
       └── example-child/                       <-- Sub-Fragment con Role 'component'
-          ├── example-child.component.tsx      <-- Master Node (Rank 12)
-          ├── index.ts                         <-- Access Node (Rank 13)
+          ├── example-child.component.tsx      <-- Master Node (Rank 11)
+          ├── index.ts                         <-- Access Node (Rank 12)
           └── README.md                        <-- Foreign Node
 ```
 
@@ -595,17 +593,17 @@ _apis/                                         <-- Parent Category (Role 'api')
       ├── _[todo-id]/                          <-- Path Sub-Category dinamica
       │   ├── _status/                         <-- Path Sub-Category statica
       │   │   └── patch-todo-status/           <-- Path Fragment
-      │   │       ├── index.ts                 <-- Access Node (Rank 13)
-      │   │       └── patch-todo-status.api.ts <-- Master Node (Rank 10)
+      │   │       ├── index.ts                 <-- Access Node (Rank 12)
+      │   │       └── patch-todo-status.api.ts <-- Master Node (Rank 9)
       │   └── get-todo/                        <-- Path Fragment
-      │       ├── get-todo.api.ts              <-- Master Node (Rank 10)
-      │       └── index.ts                     <-- Access Node (Rank 13)
+      │       ├── get-todo.api.ts              <-- Master Node (Rank 9)
+      │       └── index.ts                     <-- Access Node (Rank 12)
       ├── get-todos/                           <-- Path Fragment
-      │   ├── get-todos.api.ts                 <-- Master Node (Rank 10)
-      │   └── index.ts                         <-- Access Node (Rank 13)
+      │   ├── get-todos.api.ts                 <-- Master Node (Rank 9)
+      │   └── index.ts                         <-- Access Node (Rank 12)
       └── post-todo/                           <-- Path Fragment
-          ├── index.ts                         <-- Access Node (Rank 13)
-          └── post-todo.api.ts                 <-- Master Node (Rank 10)
+          ├── index.ts                         <-- Access Node (Rank 12)
+          └── post-todo.api.ts                 <-- Master Node (Rank 9)
 ```
 
 > **Nota**: `_apis/` è la Parent Category di una Mimetic Path Structure con Action Catalog (`get`, `post`, `patch`) in cui `_todos/`, `_[todo-id]/` e `_status/` operano come Path Sub-Categories che propagano il Role `api` ai Path Fragments (`get-todos/`, `post-todo/`, `get-todo/`, `patch-todo-status/`). All'interno di `_todos/` e di `_[todo-id]/`, Path Sub-Categories annidate e Path Fragments coesistono legittimamente al medesimo livello in totale isolamento reciproco.
@@ -615,20 +613,20 @@ _apis/                                         <-- Parent Category (Role 'api')
 ```text
 _pages/                                        <-- Parent Category (Role 'page')
   ├── home/                                    <-- Path Fragment ('/')
-  │   ├── home.page.tsx                        <-- Master Node (Rank 12)
-  │   └── index.ts                             <-- Access Node (Rank 13)
+  │   ├── home.page.tsx                        <-- Master Node (Rank 11)
+  │   └── index.ts                             <-- Access Node (Rank 12)
   └── _blog/                                   <-- Path Sub-Category statica ('/blog')
       ├── _[post-id]/                          <-- Path Sub-Category dinamica ('/blog/:postId')
       │   ├── _comments/                       <-- Path Sub-Category statica ('/blog/:postId/comments')
       │   │   └── post-comments/               <-- Path Fragment ('/blog/:postId/comments')
-      │   │       ├── index.ts                 <-- Access Node (Rank 13)
-      │   │       └── post-comments.page.tsx   <-- Master Node (Rank 12)
+      │   │       ├── index.ts                 <-- Access Node (Rank 12)
+      │   │       └── post-comments.page.tsx   <-- Master Node (Rank 11)
       │   └── blog-post/                       <-- Path Fragment ('/blog/:postId')
-      │       ├── blog-post.page.tsx           <-- Master Node (Rank 12)
-      │       └── index.ts                     <-- Access Node (Rank 13)
+      │       ├── blog-post.page.tsx           <-- Master Node (Rank 11)
+      │       └── index.ts                     <-- Access Node (Rank 12)
       └── blog-feed/                           <-- Path Fragment ('/blog')
-          ├── blog-feed.page.tsx               <-- Master Node (Rank 12)
-          └── index.ts                         <-- Access Node (Rank 13)
+          ├── blog-feed.page.tsx               <-- Master Node (Rank 11)
+          └── index.ts                         <-- Access Node (Rank 12)
 ```
 
 > **Nota**: In assenza di un Action Catalog su `_pages/`, ciascun segmento dell'URL è rappresentato da una Path Sub-Category (`_blog/`, `_[post-id]/`, `_comments/`), mentre i Path Fragments (`home/`, `blog-feed/`, `blog-post/`, `post-comments/`) adottano la denominazione ordinaria in _kebab-case_ e implementano le pagine attestate sulle rispettive coordinate, incluso `home/` alla radice `/`.
@@ -697,12 +695,12 @@ Al pari del Layer, il Root Layer non è associato a un singolo Role, non impone 
 src/                                           <-- Root Layer (origine del Fractal Tree)
   ├── _components/                             <-- Category (Role 'component', Rank 2)
   │   └── button/                              <-- Fragment con Role 'component'
-  │       ├── button.component.tsx             <-- Master Node (Rank 12)
-  │       └── index.ts                         <-- Access Node (Rank 13)
+  │       ├── button.component.tsx             <-- Master Node (Rank 11)
+  │       └── index.ts                         <-- Access Node (Rank 12)
   ├── _hooks/                                  <-- Category (Role 'hook', Rank 1)
   │   └── use-toggle/                          <-- Fragment con Role 'hook'
-  │       ├── index.ts                         <-- Access Node (Rank 13)
-  │       └── use-toggle.hook.ts               <-- Master Node (Rank 11)
+  │       ├── index.ts                         <-- Access Node (Rank 12)
+  │       └── use-toggle.hook.ts               <-- Master Node (Rank 10)
   └── _types/                                  <-- Category (Role 'type', Rank 0)
       └── size.type.ts                         <-- Category Node con Role esplicito 'type'
 ```
@@ -761,8 +759,8 @@ src/                                           <-- Root Fragment (origine del Fr
   │       └── _components/                     <-- Category (Role 'component')
   │           └── _atoms/                      <-- Sub-Category (Rank 0)
   │               └── button/                  <-- Fragment con Role 'component'
-  │                   ├── button.component.tsx <-- Master Node (Rank 12)
-  │                   ├── index.ts             <-- Access Node (Rank 13)
+  │                   ├── button.component.tsx <-- Master Node (Rank 11)
+  │                   ├── index.ts             <-- Access Node (Rank 12)
   │                   └── ...
   └── app/                                     <-- Root Fragment
       ├── app.tsx                              <-- Root Node
@@ -770,8 +768,8 @@ src/                                           <-- Root Fragment (origine del Fr
       │   └── ...
       └── _layouts/                            <-- Private Category di app/ (Role 'layout')
           └── shell/                           <-- Fragment con Role 'layout'
-              ├── index.ts                     <-- Access Node (Rank 13)
-              ├── shell.layout.tsx             <-- Master Node (Rank 12)
+              ├── index.ts                     <-- Access Node (Rank 12)
+              ├── shell.layout.tsx             <-- Master Node (Rank 11)
               └── ...
 ```
 
@@ -781,17 +779,17 @@ src/                                           <-- Root Fragment (origine del Fr
 
 ```text
 button/                                        <-- Fragment con Role 'component'
-  ├── button.component.tsx                     <-- Master Node (Rank 12)
-  ├── index.ts                                 <-- Access Node (Rank 13)
+  ├── button.component.tsx                     <-- Master Node (Rank 11)
+  ├── index.ts                                 <-- Access Node (Rank 12)
   ├── _button@shared/                          <-- Fractal Branch di button/
   │   └── _components/                         <-- Category (Role 'component')
   │       └── button-icon/                     <-- Sub-Fragment con Role 'component'
-  │           ├── button-icon.component.tsx    <-- Master Node (Rank 12)
-  │           └── index.ts                     <-- Access Node (Rank 13)
+  │           ├── button-icon.component.tsx    <-- Master Node (Rank 11)
+  │           └── index.ts                     <-- Access Node (Rank 12)
   └── _components/                             <-- Private Category di button/ (Role 'component')
       └── button-label/                        <-- Sub-Fragment con Role 'component'
-          ├── button-label.component.tsx       <-- Master Node (Rank 12)
-          └── index.ts                         <-- Access Node (Rank 13)
+          ├── button-label.component.tsx       <-- Master Node (Rank 11)
+          └── index.ts                         <-- Access Node (Rank 12)
 ```
 
 > **Nota**: Collocando il Sub-Fragment `button-icon/` nel Fractal Branch `_button@shared/` anziché nella Private Category `_components/`, `button-icon/index.ts` risulta importabile sia da `button.component.tsx` sia da `button-label.component.tsx`, pur restando integralmente incapsulato nel confine di `button/`.
@@ -813,61 +811,61 @@ _styles/                                       <-- Category (Role 'style')
 
 ```text
 table/                                          <-- Fragment con Role 'component'
-  ├── index.ts                                  <-- Access Node (Rank 13)
-  ├── table.component.tsx                       <-- Master Node (Rank 12)
-  ├── table.hook.ts                             <-- Fragment Node (Rank 11)
+  ├── index.ts                                  <-- Access Node (Rank 12)
+  ├── table.component.tsx                       <-- Master Node (Rank 11)
+  ├── table.hook.ts                             <-- Fragment Node (Rank 10)
   ├── table.recipe.ts                           <-- Fragment Node (Rank 2)
-  ├── table.spec.tsx                            <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 13)
+  ├── table.spec.tsx                            <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 12)
   ├── table.type.ts                             <-- Fragment Node (Rank 4)
   ├── _components/                              <-- Private Category di table/ (Role 'component')
   │   ├── _components@shared/                   <-- Fractal Branch di _components/
   │   │   └── _hooks/                           <-- Category (Role 'hook')
   │   │       └── use-table-context/            <-- Sub-Fragment con Role 'hook'
-  │   │           ├── index.ts                  <-- Access Node (Rank 13)
-  │   │           └── use-table-context.hook.ts <-- Master Node (Rank 11)
+  │   │           ├── index.ts                  <-- Access Node (Rank 12)
+  │   │           └── use-table-context.hook.ts <-- Master Node (Rank 10)
   │   ├── table-body/                           <-- Sub-Fragment con Role 'component'
-  │   │   ├── index.ts                          <-- Access Node (Rank 13)
-  │   │   ├── table-body.component.tsx          <-- Master Node (Rank 12)
+  │   │   ├── index.ts                          <-- Access Node (Rank 12)
+  │   │   ├── table-body.component.tsx          <-- Master Node (Rank 11)
   │   │   ├── table-body.recipe.ts              <-- Fragment Node (Rank 2)
   │   │   └── table-body.type.ts                <-- Fragment Node (Rank 4)
   │   ├── table-cell/                           <-- Sub-Fragment con Role 'component'
-  │   │   ├── index.ts                          <-- Access Node (Rank 13)
-  │   │   ├── table-cell.component.tsx          <-- Master Node (Rank 12)
+  │   │   ├── index.ts                          <-- Access Node (Rank 12)
+  │   │   ├── table-cell.component.tsx          <-- Master Node (Rank 11)
   │   │   ├── table-cell.recipe.ts              <-- Fragment Node (Rank 2)
   │   │   └── table-cell.type.ts                <-- Fragment Node (Rank 4)
   │   ├── table-head/                           <-- Sub-Fragment con Role 'component'
-  │   │   ├── index.ts                          <-- Access Node (Rank 13)
-  │   │   ├── table-head.component.tsx          <-- Master Node (Rank 12)
+  │   │   ├── index.ts                          <-- Access Node (Rank 12)
+  │   │   ├── table-head.component.tsx          <-- Master Node (Rank 11)
   │   │   ├── table-head.recipe.ts              <-- Fragment Node (Rank 2)
   │   │   └── table-head.type.ts                <-- Fragment Node (Rank 4)
   │   ├── table-header-cell/                    <-- Sub-Fragment con Role 'component'
-  │   │   ├── index.ts                          <-- Access Node (Rank 13)
-  │   │   ├── table-header-cell.component.tsx   <-- Master Node (Rank 12)
-  │   │   ├── table-header-cell.hook.ts         <-- Fragment Node (Rank 11)
+  │   │   ├── index.ts                          <-- Access Node (Rank 12)
+  │   │   ├── table-header-cell.component.tsx   <-- Master Node (Rank 11)
+  │   │   ├── table-header-cell.hook.ts         <-- Fragment Node (Rank 10)
   │   │   ├── table-header-cell.recipe.ts       <-- Fragment Node (Rank 2)
   │   │   └── table-header-cell.type.ts         <-- Fragment Node (Rank 4)
   │   └── table-row/                            <-- Sub-Fragment con Role 'component'
-  │       ├── index.ts                          <-- Access Node (Rank 13)
-  │       ├── table-row.component.tsx           <-- Master Node (Rank 12)
+  │       ├── index.ts                          <-- Access Node (Rank 12)
+  │       ├── table-row.component.tsx           <-- Master Node (Rank 11)
   │       ├── table-row.recipe.ts               <-- Fragment Node (Rank 2)
   │       └── table-row.type.ts                 <-- Fragment Node (Rank 4)
   ├── _table@shared/                            <-- Fractal Branch di table/
   │   ├── _contexts/                            <-- Category (Role 'context', Rank 1)
   │   │   └── table-context/                    <-- Sub-Fragment con Role 'context'
-  │   │       ├── index.ts                      <-- Access Node (Rank 13)
-  │   │       ├── table-context.context.ts      <-- Master Node (Rank 12)
+  │   │       ├── index.ts                      <-- Access Node (Rank 12)
+  │   │       ├── table-context.context.ts      <-- Master Node (Rank 11)
   │   │       └── table-context.type.ts         <-- Fragment Node (Rank 4)
   │   └── _types/                               <-- Category (Role 'type', Rank 0)
   │       └── table-sort.type.ts                <-- Category Node con Role esplicito 'type'
   └── _utils/                                   <-- Private Category di table/ (Role 'util')
       └── sort-table-rows/                      <-- Sub-Fragment con Role 'util'
-          ├── index.ts                          <-- Access Node (Rank 13)
-          ├── sort-table-rows.spec.ts           <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 13)
+          ├── index.ts                          <-- Access Node (Rank 12)
+          ├── sort-table-rows.spec.ts           <-- Sub-Graph Node dell'Execution Sub-Graph di Test (Rank 12)
           ├── sort-table-rows.type.ts           <-- Fragment Node (Rank 4)
           └── sort-table-rows.util.ts           <-- Master Node (Rank 7)
 ```
 
-> **Nota**: Il Fragment `table/` compone cinque Sub-Fragments reciprocamente isolati nella Private Category `_components/` (`table-body/`, `table-cell/`, `table-head/`, `table-header-cell/`, `table-row/`), aggregati da `table.component.tsx` senza dipendenze orizzontali tra fratelli. Poiché `context` e `component` condividono il Rank 12 e le Private Categories sono unidirezionali, il contesto non risiede nei Fragment Nodes diretti di `table/`, bensì nel Fractal Branch `_table@shared/`: la Category `_types/` (Rank 0) espone il Category Node `table-sort.type.ts` sia alla Private Category `_utils/` sia alla Category `_contexts/` (Rank 1), la quale incapsula il Sub-Fragment `table-context/`. L'hook di lettura `use-table-context/` è invece confinato nel Fractal Branch più specifico `_components/_components@shared/`, risultando accessibile ai soli sotto-componenti di `_components/` (che consumano `table-context/index.ts` per il tramite di `use-table-context/index.ts`) e inaccessibile a `table.component.tsx` e a `_utils/`.
+> **Nota**: Il Fragment `table/` compone cinque Sub-Fragments reciprocamente isolati nella Private Category `_components/` (`table-body/`, `table-cell/`, `table-head/`, `table-header-cell/`, `table-row/`), aggregati da `table.component.tsx` senza dipendenze orizzontali tra fratelli. Poiché `context` e `component` condividono il Rank 11 e le Private Categories sono unidirezionali, il contesto non risiede nei Fragment Nodes diretti di `table/`, bensì nel Fractal Branch `_table@shared/`: la Category `_types/` (Rank 0) espone il Category Node `table-sort.type.ts` sia alla Private Category `_utils/` sia alla Category `_contexts/` (Rank 1), la quale incapsula il Sub-Fragment `table-context/`. L'hook di lettura `use-table-context/` è invece confinato nel Fractal Branch più specifico `_components/_components@shared/`, risultando accessibile ai soli sotto-componenti di `_components/` (che consumano `table-context/index.ts` per il tramite di `use-table-context/index.ts`) e inaccessibile a `table.component.tsx` e a `_utils/`.
 
 ### 6.7. Foreign Domains
 
@@ -964,7 +962,22 @@ L'utilizzo dei Path Aliases è soggetto a due vincoli:
 
 ## 8. Criteri di Progettazione ed Evoluzione
 
-### 8.1. Collocazione per Prossimità e Rilevanza di Dominio
+### 8.1. Pensare in FAF
+
+- **Modello compositivo e paradigma funzionale**: sul piano architetturale, FAF realizza incapsulamento, astrazione e riuso attraverso la modularità di file e Logical Domains, privilegiando la composizione funzionale rispetto all'ereditarietà. È raccomandato non applicare stratificazioni _n-tier_ e non modellare l'architettura della codebase secondo il paradigma orientato agli oggetti.
+- **Legame tra semantica e architettura**: in virtù del principio _Architecture is Code_ e del Principio della Forma Semantica, le scelte semantiche determinano confini di incapsulamento, responsabilità delle unità logiche e direzione delle dipendenze. FAF assume la _Screaming Architecture_ nel significato letterale di architettura autoesplicativa — un'architettura che grida se stessa — nella quale denominazione, Roles e contenimento dei Logical Domains espongono dominio applicativo e flusso delle dipendenze.
+
+Per progettare ciascun Fractal Tree — e ricorsivamente ogni Logical Domain Functional in cui la complessità lo richieda — è raccomandato adottare una prospettiva narrativa come modello mentale di analisi, immaginando il sistema alla scala corrente come una storia in cui personaggi compiono azioni e interagiscono tra loro:
+
+1. **Lettura narrativa del dominio**: individuare gli attori o concetti del dominio, le azioni o trasformazioni che compiono e le relazioni che li legano, utilizzando la terminologia propria del dominio anziché categorie tecniche trasversali.
+2. **Distinzione di rilievo e dipendenze**: separare i personaggi principali — che esprimono l'identità e i concetti portanti del dominio alla scala corrente — dalle unità ausiliarie e dalle risorse condivise, tracciando la direzione effettiva delle dipendenze tra le unità.
+3. **Proiezione nella tassonomia FAF**, derivando ogni nome dal lessico del dominio:
+   - esporre i personaggi principali alla scala che definiscono, come Root Fragments dedicati oppure come Fragments e Category Nodes in Categories qualificate da Roles specifici del dominio, evitando di annidarli in unità ausiliarie o in categorie generiche;
+   - confinare i dettagli interni e le unità ausiliarie di una singola unità logica nei relativi Fragment Nodes o in Sub-Fragments nelle sue Private Categories;
+   - collocare gli elementi condivisi tra più sotto-alberi nel Fractal Branch del minimo Logical Domain antenato comune.
+4. **Verifica di autodescrizione per scala**: accertare che la sola struttura dei figli diretti e la gerarchia di contenimento dei Logical Domains restituiscano il racconto del dominio — personaggi principali, responsabilità e direzione delle dipendenze — senza ispezionare i file.
+
+### 8.2. Collocazione per Prossimità e Rilevanza di Dominio
 
 È raccomandato collocare ciascuna unità in funzione dei consumatori effettivamente presenti nella codebase e della rilevanza del concetto implementato nel dominio applicativo, senza anticiparne il posizionamento per consumatori non ancora esistenti:
 
@@ -975,7 +988,7 @@ L'utilizzo dei Path Aliases è soggetto a due vincoli:
 - **Corrispondenza tra contenimento e flusso delle dipendenze**: è raccomandato che la gerarchia dei Logical Domains rifletta la direzione effettiva delle dipendenze, collocando in rapporto di contenimento unità in cui l'una orchestra l'altra anziché disporle come fratelli paritetici il cui ordine di dipendenza non risulterebbe leggibile dal file system; specularmente, è raccomandato non incapsulare un'unità fondante del dominio all'interno di un collaboratore ausiliario solo perché quest'ultimo la invoca, facendo invece coordinare entrambi dal dominio superiore.
 - **Autodescrizione per livello di scala**: a ogni livello del Fractal Tree, è raccomandato verificare che i soli figli diretti di ciascun Logical Domain bastino — senza ispezionare i sotto-alberi né il codice — a identificare le unità del sotto-problema risolto a quella scala, le rispettive competenze architetturali e la direzione delle loro dipendenze. La concentrazione delle unità primarie in un'unica Category ausiliaria generica segnala un catalogo privo di Roles specifici del dominio; l'interposizione di Fragments dal nome procedurale generico, privi di valenza autonoma nel dominio e introdotti al solo scopo di raggruppare fasi coordinate dal Logical Domain Functional contenitore, occulta le partizioni effettive sotto livelli ridondanti che è raccomandato riassorbire nei Logical Nodes e nelle Private Categories figli diretti di quest'ultimo.
 
-### 8.2. Controllo della Profondità e Dualità tra Incapsulamento e Horizontal Hierarchy
+### 8.3. Controllo della Profondità e Dualità tra Incapsulamento e Horizontal Hierarchy
 
 L'annidamento eccessivo dei Logical Domains accresce il carico cognitivo di attraversamento dell'albero e occulta le entità primarie sotto catene di domini intermedi, mentre l'esposizione superflua di dettagli implementativi amplia indebitamente il perimetro dei consumatori autorizzati. È raccomandato governare la profondità del Fractal Tree attraverso due meccanismi duali, secondo un preciso ordine di priorità:
 
@@ -988,7 +1001,7 @@ L'annidamento eccessivo dei Logical Domains accresce il carico cognitivo di attr
 
 All'interno di un Fractal Branch, quando un'unità condivisa riunisce più competenze correlate, è raccomandato incapsularle nei Fragment Nodes di un unico Fragment (esponendo i contratti necessari tramite il relativo Access Node) anziché smembrarle in Categories sorelle ordinate da una Horizontal Hierarchy che replicherebbe una stratificazione _n-tier_. È inoltre raccomandato non collocare né promuovere un'unità nel Fractal Branch di un dominio superiore a quello individuato dai suoi consumatori effettivi per eludere la Legge della Separazione tra Pari: se l'unità è consumata da un singolo Fragment fratello senza esigenza di esposizione esterna, è raccomandato incapsularla nella Private Category di quest'ultimo; se invece uno di due Fragments o di due Category Nodes deve dipendere dall'altro restando entrambi esposti dal dominio contenitore, è raccomandato ripartirli in Sub-Categories ordinate da una Horizontal Hierarchy.
 
-### 8.3. Evoluzione Iterativa e Ricorsiva dell'Architettura
+### 8.4. Evoluzione Iterativa e Ricorsiva dell'Architettura
 
 La struttura di un sistema software conforme a FAF non richiede una definizione immutabile a priori, ma evolve attraverso un processo iterativo nel tempo e ricorsivo nella scala. Nelle fasi iniziali o esplorative di un progetto, la perimetrazione dei Fractal Trees, la scelta dell'origine di ciascun Fractal Tree (Root Fragment o Root Layer), l'articolazione dei Root Nodes e la stratificazione in Layers e Categories convergono progressivamente con il consolidarsi della comprensione del dominio applicativo, rendendo fisiologico il refactoring strutturale dell'architettura portante.
 
@@ -1000,7 +1013,7 @@ A ogni livello del Fractal Tree, è raccomandato adattare l'architettura selezio
 
 Finché il contratto esposto dall'Access Node di un Fragment rimane invariato, ogni trasformazione confinata nel sotto-albero del Fragment resta trasparente ai consumatori esterni al Fragment.
 
-### 8.4. Isolamento delle Dipendenze Locali Esterne
+### 8.5. Isolamento delle Dipendenze Locali Esterne
 
 Nei contesti di adozione incrementale di FAF all'interno di codebase preesistenti, o in presenza di codice generato localmente al di fuori dei Fractal Trees, è raccomandato che l'autorizzazione di dipendenze in uscita verso file locali esterni non si traduca in un accoppiamento diffuso nei Logical Nodes interni del Fractal Tree.
 
