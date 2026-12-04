@@ -28,15 +28,19 @@ La specifica completa, con principi, leggi del _Dependency Graph_, tassonomia de
 
 ## Istruzioni per Coding Agents
 
-Per agevolare l'adozione di FAF con agenti di codifica basati su LLM, il repository mette a disposizione un file `AGENTS.md` in lingua inglese che sintetizza norme, raccomandazioni e modelli di riferimento del framework, utilizzabile a discrezione nelle proprie codebase accanto alle Declarations di progetto (`FAF.md` resta l'unica fonte normativa):
+Per agevolare l'adozione di FAF con agenti di codifica basati su LLM, il repository mette a disposizione nella directory [`agents/`](./agents/) un set modulare di istruzioni in lingua inglese compatibile con i limiti di dimensione degli agent harness (es. il limite di 24.000 byte di Antigravity e 32 KiB di Codex), utilizzabile a discrezione nelle proprie codebase accanto alle Declarations di progetto (`FAF.md` resta l'unica fonte normativa):
 
-- [AGENTS.md](./agents/AGENTS.md)
+- [`agents/AGENTS.md`](./agents/AGENTS.md): nucleo sempre attivo con principi, leggi del grafo, regole essenziali dei Logical Domains, _Thinking in FAF_, criteri di progettazione e indice di consultazione on-demand;
+- [`agents/.agents/rules/faf-taxonomy.md`](./agents/.agents/rules/faf-taxonomy.md): dettagli di catalogo e tassonomia (`Role Catalog Design`, `Role Reference Model`, `Sub-Category Reference Models`, `Mimetic Path Structure`, dipendenze dei `Root Fragments`);
+- [`agents/.agents/rules/faf-frontier-and-config.md`](./agents/.agents/rules/faf-frontier-and-config.md): frontiere del Fractal Tree (`Public Surface`, relazioni inter-tree, file locali esterni, `Path Aliases`) e regole di verifica statica per `@morriconeluca/eslint-plugin-faf` (`faf.config.ts`).
+
+Per installarle in una codebase target, copiare l'intero contenuto di `agents/` (inclusa la directory nascosta `.agents/`) nella root del progetto destinatario (es. `cp -R agents/. <project-root>/`).
 
 ## Stato del Progetto
 
 ### Working Draft
 
-La specifica è una bozza in evoluzione (_Working Draft - 16 Novembre 2026_). La conformità a FAF richiede il rispetto di tutte le norme della specifica e di tutte le Declarations dell'architetto, indipendentemente dagli strumenti di verifica adottati (es. analisi statica, _fitness functions_): il repository non fornisce strumenti di verifica automatica.
+La specifica è una bozza in evoluzione (_Working Draft - 4 Dicembre 2026_). La conformità a FAF richiede il rispetto di tutte le norme della specifica e di tutte le Declarations dell'architetto, indipendentemente dagli strumenti di verifica adottati (es. analisi statica, _fitness functions_): il repository non fornisce strumenti di verifica automatica.
 
 Lo storico delle Working Draft e delle modifiche al repository è disponibile in lingua inglese:
 
