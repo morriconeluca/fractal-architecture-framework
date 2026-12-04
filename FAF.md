@@ -1,6 +1,6 @@
 # Fractal Architecture Framework (FAF)
 
-**_Working Draft - 16 Novembre 2026_**
+**_Working Draft - 4 Dicembre 2026_**
 
 ---
 
