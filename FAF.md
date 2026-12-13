@@ -1,6 +1,6 @@
 # Fractal Architecture Framework (FAF)
 
-**_Working Draft - 4 Dicembre 2026_**
+**_Working Draft - 13 Dicembre 2026_**
 
 ---
 
@@ -957,7 +957,7 @@ Un _Path Alias_ è un'abbreviazione di percorso associata a una destinazione di 
 
 L'utilizzo dei Path Aliases è soggetto a due vincoli:
 
-- **Ancoraggio**: l'importazione mediante Path Alias di un Logical Node appartenente al medesimo Fractal Tree del Logical Node importatore richiede un Path Alias con destinazione di base in un Fractal Branch di tale Fractal Tree.
+- **Ancoraggio**: l'importazione mediante Path Alias di un Logical Node appartenente al medesimo Fractal Tree del Logical Node importatore richiede un Path Alias con destinazione di base coincidente con un Fractal Branch di tale Fractal Tree.
 - **Invarianza**: un Path Alias non modifica il Dependency Graph né deroga ai vincoli di visibilità, incapsulamento, unidirezionalità, aciclicità e autorizzazione.
 
 ## 8. Criteri di Progettazione ed Evoluzione
@@ -972,10 +972,10 @@ Per progettare ciascun Fractal Tree — e ricorsivamente ogni Logical Domain Fun
 1. **Lettura narrativa del dominio**: individuare gli attori o concetti del dominio, le azioni o trasformazioni che compiono e le relazioni che li legano, utilizzando la terminologia propria del dominio anziché categorie tecniche trasversali.
 2. **Distinzione di rilievo e dipendenze**: separare i personaggi principali — che esprimono l'identità e i concetti portanti del dominio alla scala corrente — dalle unità ausiliarie e dalle risorse condivise, tracciando la direzione effettiva delle dipendenze tra le unità.
 3. **Proiezione nella tassonomia FAF**, derivando ogni nome dal lessico del dominio:
-   - esporre i personaggi principali alla scala che definiscono, come Root Fragments dedicati oppure come Fragments e Category Nodes in Categories qualificate da Roles specifici del dominio, evitando di annidarli in unità ausiliarie o in categorie generiche;
+   - esporre i concetti portanti del dominio alla scala che definiscono, come Root Fragments dedicati oppure come Fragments e Category Nodes in Categories qualificate da Roles specifici del dominio, evitando di annidarli in unità ausiliarie o in categorie generiche;
    - confinare i dettagli interni e le unità ausiliarie di una singola unità logica nei relativi Fragment Nodes o in Sub-Fragments nelle sue Private Categories;
    - collocare gli elementi condivisi tra più sotto-alberi nel Fractal Branch del minimo Logical Domain antenato comune.
-4. **Verifica di autodescrizione per scala**: accertare che la sola struttura dei figli diretti e la gerarchia di contenimento dei Logical Domains restituiscano il racconto del dominio — personaggi principali, responsabilità e direzione delle dipendenze — senza ispezionare i file.
+4. **Verifica di autodescrizione per scala**: accertare che la sola struttura dei figli diretti e la gerarchia di contenimento dei Logical Domains restituiscano il dominio — concetti primari, responsabilità e direzione delle dipendenze — senza ispezionare i file.
 
 ### 8.2. Collocazione per Prossimità e Rilevanza di Dominio
 
