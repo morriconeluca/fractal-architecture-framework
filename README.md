@@ -40,7 +40,7 @@ Per installarle in una codebase target, copiare l'intero contenuto di `agents/` 
 
 ### Working Draft
 
-La specifica è una bozza in evoluzione (_Working Draft - 13 Dicembre 2026_). La conformità a FAF richiede il rispetto di tutte le norme della specifica e di tutte le Declarations dell'architetto, indipendentemente dagli strumenti di verifica adottati (es. analisi statica, _fitness functions_): il repository non fornisce strumenti di verifica automatica.
+La specifica è una bozza in evoluzione (_Working Draft - 15 Dicembre 2026_). La conformità a FAF richiede il rispetto di tutte le norme della specifica e di tutte le Declarations dell'architetto, indipendentemente dagli strumenti di verifica adottati (es. analisi statica, _fitness functions_): il repository non fornisce strumenti di verifica automatica.
 
 Lo storico delle Working Draft e delle modifiche al repository è disponibile in lingua inglese:
 

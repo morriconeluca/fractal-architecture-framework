@@ -4,6 +4,9 @@ All notable changes to the _Fractal Architecture Framework_ (_FAF_) specificatio
 
 ## [Unreleased]
 
+- **Architectural Conformance**: Made the compositional model, placement by actual consumers and domain relevance, and encapsulation-first depth control mandatory. Prohibited bundling distinct responsibilities into one Symbol or using _n-tier_ or object-oriented architecture. Narrative analysis remains optional.
+- **Coding Agent Instructions**: Aligned the agent instructions with the architectural norms and clarified that `faf/conformity` checks structural conformance only.
+
 ## [wd-2026-12-04] - 2026-12-04
 
 _Working Draft — December 4, 2026_
