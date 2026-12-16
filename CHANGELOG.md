@@ -5,7 +5,8 @@ All notable changes to the _Fractal Architecture Framework_ (_FAF_) specificatio
 ## [Unreleased]
 
 - **Architectural Conformance**: Made the compositional model, placement by actual consumers and domain relevance, and encapsulation-first depth control mandatory. Prohibited bundling distinct responsibilities into one Symbol or using _n-tier_ or object-oriented architecture. Narrative analysis remains optional.
-- **Coding Agent Instructions**: Aligned the agent instructions with the architectural norms and clarified that `faf/conformity` checks structural conformance only.
+- **Role Catalog and Naming Norms**: Made Role catalog design criteria, multi-Symbol Role scoping, `_`-prefix omission on Root Fragments, and `_`-prefix adoption on Foreign Domains (unless constrained by external technological contracts) normative.
+- **Coding Agent Instructions**: Prioritized _Thinking in FAF_ and design criteria at the top of `agents/AGENTS.md`, moved core Logical Domains taxonomy rules into `agents/.agents/rules/faf-taxonomy.md`, removed non-binding recommendation qualifiers from agent instructions, and clarified that `faf/conformity` checks structural conformance only.
 
 ## [wd-2026-12-04] - 2026-12-04
 

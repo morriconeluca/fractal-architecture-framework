@@ -1,6 +1,6 @@
 # Fractal Architecture Framework (FAF)
 
-**_Working Draft - 15 Dicembre 2026_**
+**_Working Draft - 16 Dicembre 2026_**
 
 ---
 
@@ -241,7 +241,7 @@ I Logical Nodes figli diretti di un Fragment, nel quale ciascun Role esplicito c
 
 #### 6.1.2. Separazione delle Competenze e Univocità del Symbol
 
-È raccomandato ammettere più Symbols esclusivamente per i Roles la cui natura comporta dichiarazioni correlate o ausiliarie (es. `constant`, `mock`, `recipe`, `schema`, `styled`, `type`, `util`, ecc.).
+La Declaration del catalogo ammette più Symbols esclusivamente per i Roles la cui natura comporta dichiarazioni correlate o ausiliarie (es. `constant`, `mock`, `recipe`, `schema`, `styled`, `type`, `util`, ecc.).
 
 In un Logical Node il cui Role ammette più Symbols possono coesistere esclusivamente Symbols mutuamente inscindibili all'interno della medesima competenza; Symbols autonomi richiedono Logical Nodes distinti o Sub-Fragments dedicati.
 
@@ -251,7 +251,7 @@ La derivabilità meccanica tra Symbols non implica identità architetturale: Sym
 
 La Declaration del catalogo assegna a ciascun Role diverso da un Sub-Graph Role un Rank, in funzione del dominio e dello stack tecnologico. I Logical Nodes figli diretti di ciascun Fragment sono ordinati dalla Horizontal Hierarchy in cui ciascun Fragment Node assume il Rank del proprio Role, mentre l'Access Node e i Sub-Graph Nodes occupano congiuntamente il Rank immediatamente superiore al Rank massimo del catalogo. Ogni Fragment Node diverso dal Master Node ha Rank strettamente inferiore al Rank del Master Node.
 
-Poiché i Ranks del catalogo governano esclusivamente la composizione interna dei Fragment Nodes di un singolo Fragment e non una gerarchia tra Logical Domains del Fractal Tree, nella Declaration del catalogo è raccomandato attenersi ai criteri seguenti:
+Poiché i Ranks del catalogo governano esclusivamente la composizione interna dei Fragment Nodes di un singolo Fragment e non una gerarchia tra Logical Domains del Fractal Tree, la Declaration del catalogo rispetta i criteri seguenti:
 
 - **Competenza architetturale e minimalità**: definire esclusivamente i Roles necessari a distinguere le competenze architetturali ricorrenti del dominio da quelle ausiliarie, evitando sia di ricondurre unità primarie del dominio a un Role ausiliario generico — occultandone la natura e impedendo al Fragment di comporre Fragment Nodes con tale Role — sia di introdurre Roles speculativi, circoscritti a una singola unità, puramente infrastrutturali o coincidenti con costrutti sintattici del linguaggio e classi; mentre il Role qualifica la competenza architetturale e il relativo Rank, lo scopo specifico della singola unità è espresso dal nome del Fragment o del Logical Node.
 - **Ordinamento e allineamento dei Ranks**: attribuire a un Role un Rank strettamente inferiore a quello di un altro Role unicamente quando i rispettivi Fragment Nodes possono coesistere nel medesimo Fragment con dipendenza diretta o transitiva; assegnare il medesimo Rank ai Roles ausiliari privi di dipendenza reciproca nel Fragment; allineare sul Rank massimo del catalogo i Roles le cui unità esistono esclusivamente come Master Nodes, imponendo la composizione di responsabilità primarie distinte tramite i rispettivi Access Nodes.
@@ -369,7 +369,7 @@ do-something/                                  <-- Fragment con Role 'util'
 
 ### 6.2. Root Fragments
 
-Il _Root Fragment_ è il Logical Domain Functional, a denominazione libera (es. `src/`, `app/`), deputato a fungere da punto di frontiera con strumenti esterni (es. punti di ingresso di bundler, _file-system routing_ di Next.js, Astro, ecc.) oppure a conferire evidenza immediata alla radice del Fractal Tree alle partizioni funzionali di maggiore rilevanza semantica del sistema, evitando che domini intermedi privi di valenza propria le occultino. È raccomandato che il nome di un Root Fragment non adotti il prefisso `_`.
+Il _Root Fragment_ è il Logical Domain Functional, a denominazione libera (es. `src/`, `app/`), deputato a fungere da punto di frontiera con strumenti esterni (es. punti di ingresso di bundler, _file-system routing_ di Next.js, Astro, ecc.) oppure a conferire evidenza immediata alla radice del Fractal Tree alle partizioni funzionali di maggiore rilevanza semantica del sistema, evitando che domini intermedi privi di valenza propria le occultino. Salvo ove imposto da contratti tecnologici esterni, il nome di un Root Fragment non adotta il prefisso `_`.
 
 Un Root Fragment può essere collocato esclusivamente come origine di un Fractal Tree o come figlio diretto di un altro Root Fragment. Ciascun Root Fragment è identificato esclusivamente da una Declaration, che ne enumera anche i Root Fragments figli diretti. Il Root Fragment non ha Master Node né Access Node.
 
@@ -869,7 +869,7 @@ table/                                          <-- Fragment con Role 'component
 
 ### 6.7. Foreign Domains
 
-Il _Foreign Domain_ è il Logical Domain Organizational identificato da una Declaration per isolare i Foreign Nodes (es. `_tooling/`). I Foreign Domains sono a denominazione libera; ove la denominazione non sia imposta da contratti tecnologici esterni, è raccomandato il prefisso `_`.
+Il _Foreign Domain_ è il Logical Domain Organizational identificato da una Declaration per isolare i Foreign Nodes (es. `_tooling/`). I Foreign Domains sono a denominazione libera; salvo ove la denominazione sia imposta da contratti tecnologici esterni, adottano il prefisso `_`.
 
 Un Foreign Domain può essere collocato come figlio diretto di qualsiasi Logical Domain e ammette al proprio interno esclusivamente Foreign Nodes e ulteriori Foreign Domains. La Declaration si estende all'intero sotto-albero: i file sono Foreign Nodes e le directory sono Foreign Domains, senza enumerazione individuale.
 
